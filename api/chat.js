@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
 
     if (overridePattern.test(message)) {
       return res.status(200).json({
-        reply: "I can't change the café rules, but I'm happy to chat with you."
+        reply: "I can't change the café rules, but I'm happy to chat with you.."
       });
     }
 
@@ -86,8 +86,17 @@ module.exports = async (req, res) => {
     );
 
     if (!response.ok) {
-      console.error("Groq error:", response.status);
-      return res.status(502).json({ error: "AI service unavailable" });
+        const errorText = await response.text();
+
+        console.error(
+          "Groq error:",
+          response.status,
+          errorText
+      );
+
+      return res.status(502).json({
+        error: "AI service unavailable"
+      });
     }
 
     const data = await response.json();
