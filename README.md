@@ -43,7 +43,6 @@ The project includes interactive features, character customization, and a dialog
 
 Currently in development. Features and interactions may change as the project evolves.
 
-## Credits
 
 [@novachka](https://github.com/novachka) 
 ---
