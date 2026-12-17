@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
 
     if (overridePattern.test(message)) {
       return res.status(200).json({
-        reply: "I can't change the café rules, but I'm happy to chat with you.."
+        reply: "I can't change the rules, but I'm happy to chat with you.."
       });
     }
 
@@ -73,7 +73,7 @@ module.exports = async (req, res) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-120b",
           messages: [
             { role: "system", content: CHARACTER_RULES },
             ...safeHistory,
