@@ -6,7 +6,7 @@
 
 A little interactive character experience on the web.
 
-**Live Demo:** [meowva.vercel.app](https://meowva.vercel.app/)
+**Visit here:** [meowva.vercel.app](https://meowva.vercel.app/)
 
 ## About
 
