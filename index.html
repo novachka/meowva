@@ -6,9 +6,9 @@ body{background:radial-gradient(120% 90% at 50% 30%,#ece7ee,#c9c1d0);color:#4a3a
 #rig{position:absolute;bottom:0}
 #chara,#chara img,#chara canvas,.head,.feat,.eye,.open{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #chara{transform-origin:45% 100%}
-/* every layer except the clothes keeps its original canvas size (BH0 tall); only the clothes span the full, taller canvas (BH) */
+
 #chara>img:not(.cl),#chara>.head{height:var(--fh)}
-/* tail gets its own roomy canvas (2400x2760 canvas px) so it is never clipped when it swings out or down */
+
 #chara>canvas#Tail{width:133.334%;height:100%}
 #kms{position:absolute;inset:0;pointer-events:none}
 .km{position:absolute;width:6.4%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s));animation:kmark 5.9s ease-out forwards}
@@ -54,23 +54,23 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 @keyframes fl{0%{opacity:0;transform:translate(-50%,0) scale(.5)}12%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-170px) scale(1.2)}}
 
 @media (pointer:coarse){
-  /* Mobile: disable background sampling blur on every floating UI surface. */
+
   #talk,#tools button{
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
-  /* Slightly more opaque surfaces keep text and icons readable without blur. */
+ 
   #talk{background:#fffffff0}
   #talk::before{border-right-color:#fffffff0}
   #talk.flip::before{border-left-color:#fffffff0}
   #tools button{background:#ffffffe0}
-  /* Reduce costly compositing on slower mobile GPUs. */
+
   #talk{box-shadow:0 3px 10px #4a3a4618}
   button{box-shadow:0 2px 7px #4a3a4618;transition:none}
   .bh{animation-duration:18s}
 }
 
-/* outfits: both clothes layers share the same canvas, crossfaded */
+
 .cl{transition:opacity .35s ease}#ClothesP{opacity:0}
 #MouthY{opacity:0;transition:none!important}
 #ow{position:relative}
@@ -84,7 +84,7 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 .wr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:4px 10px;border-radius:10px;background:#6b4a5ccc;color:#fff;font:600 11px/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
 .oc.act .wr{display:block}.oc.act .pv{box-shadow:inset 0 0 0 2px #e87c92}
 .oc em{display:block;font:normal 600 11px/1 system-ui,sans-serif;margin-top:5px;color:#6b4a5c}
-/* ---- AI chatbox (same glass-pill look as #talk) ---- */
+
 #chat{position:fixed;left:16px;bottom:calc(16px + var(--kb,0px));width:min(360px,calc(100vw - 84px));margin:0;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 6px;border-radius:24px;background:#ffffffc8;backdrop-filter:blur(10px);box-shadow:0 8px 30px #4a3a4626;transition:box-shadow .2s}
 #chat:focus-within{box-shadow:0 8px 30px #4a3a4626,0 0 0 2px #e87c9288}
 #chat button{width:34px;height:34px;flex:none;box-shadow:none;background:transparent}
@@ -108,7 +108,7 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 @keyframes cn{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (pointer:coarse){#chat{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffffff0;box-shadow:0 3px 10px #4a3a4618}#cin{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.dots i,#chat.nudge{animation:none}}
-/* ---- Settings ---- */
+
 #bset{position:fixed;right:16px;top:16px}
 #fps{position:fixed;left:18px;top:56px;padding:2px 8px;border-radius:9px;background:#ffffffb0;color:#6b4a5c;font:600 11px/1.5 system-ui,sans-serif;pointer-events:none}
 #fps[hidden],#set[hidden]{display:none}
@@ -132,7 +132,7 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 .ql #talk,.ql #chat,.ql #op,.ql #bset,.ql #tools button,.ql #set{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .ql #talk,.ql #chat{background:#fffffff0}.ql #talk::before{border-right-color:#fffffff0}.ql #talk.flip::before{border-left-color:#fffffff0}
 @media (pointer:coarse){#bset{background:#ffffffe0}}
-/* ---- scenes: static gradients + small SVGs only (no blur, no loops). Muted on purpose so the character is the focus ---- */
+
 .sc{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .sc>div,.sc>svg{position:absolute}.sc svg{display:block}
 .sc .wl{left:0;right:0;top:0;bottom:24vh}.sc .fl{left:0;right:0;bottom:0;height:24vh;box-shadow:inset 0 4px 0 #ffffffa0}
@@ -141,7 +141,7 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 #scB .wl{background:radial-gradient(circle 40vh at 14% 40%,#fff4dca0,#fff4dc00),radial-gradient(70% 70% at 50% 45%,#ffffffb8,#ffffff00 75%),linear-gradient(#e8edf3,#d1d7e0)}
 #scB .fl{background:linear-gradient(#77889a24,#77889a00 45%),repeating-linear-gradient(90deg,#dce3eb 0 110px,#c5cfda 110px 112px)}
 #scB .rug{left:50%;bottom:2vh;width:min(86vw,760px);height:15vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#f6f8fa 0 58%,#dce3eb 60% 100%)}
-/* crossfade: the café stays painted underneath until the bedroom is fully opaque, so there is never a flash */
+
 #scC{transition:visibility 0s}body.bed #scC{visibility:hidden;transition:visibility 0s .8s}
 #scB{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}body.bed #scB{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
 .bed #talk,.bed #chat{box-shadow:0 8px 30px #4a3a4633,0 0 0 1px #c6d0dc}
@@ -189,12 +189,12 @@ button.cool{opacity:.5;pointer-events:none;transform:none}
 <div class="sv">Version: v01</div></div></div>
 <script>
 const $=i=>document.getElementById(i),stage=$('stage'),cam=$('cam'),rig=$('rig'),chara=$('chara'),featEl=document.querySelector('.feat');
-const X0=400,Y0=340,BW=1800,BH0=1810,BH=2760; // BH0 = height the face/hair/hand layers were drawn for, BH = full canvas incl. new skirt/legs (cut at y=3100, above the unfinished leg ends)
+const X0=400,Y0=340,BW=1800,BH0=1810,BH=2760; 
 chara.style.setProperty('--fh',BH0/BH*100+'%');
 const px_=x=>(x-X0)/BW*100,py_=y=>(y-Y0)/BH0*100,org=(id,x,y)=>$(id).style.transformOrigin=`${px_(x)}% ${py_(y)}%`;
 org('headB',1190,1270);org('headF',1190,1270);org('OpenL',1015,1062);org('OpenR',1275,1062);org('MouthY',1163,1153);org('BrowL',970,880);org('BrowR',1300,880);
 org('Bangs',1150,520);org('back_hair',1180,480);org('EarL',850,640);org('EarR',1400,640);org('BellL',1438,1105);org('BellR',1486,1100);org('Neck',1215,1320);org('HandL',660,1955);org('HandR',1635,2040);
-// layout: character centred, cut edge sits on the bottom of the window
+
 function layout(){const w=innerWidth,h=innerHeight;let rh=h*.95,rw=rh*BW/BH;if(rw>w*1.3){rw=w*1.3;rh=rw*BH/BW}
  rig.style.width=rw+'px';rig.style.height=rh+'px';rig.style.left=(w/2-rw*.43)+'px';cam.style.width=w+'px';cam.style.height=h+'px';view()}
 let Z=1,ox=0,oy=0;
@@ -219,22 +219,22 @@ const say={
  yawn:["*yaaawn* ...ah, sorry. I'm a little sleepy.","Hnn... pajamas make me so drowsy...","*yawn* Is it nap time already?","Mmh... don't stare, I can't help yawning.","Haaah... maybe five more minutes of sleep..."],
   dressP:["Pajamas...? Is it already time to sleep?","These are comfy... maybe too comfy.","Don't look at the shoulder, okay?"],
   dressM:["Back to the maid uniform. Duty calls.","Right, time to work again.","Apron on. Ready to serve."],
- legs:["Eek! That's ticklish!","Hey... that tickles.","Careful, you're making me lose my balance.","H-hey, give me a moment...","I wasn't expecting you to touch there..."],
+ legs:["Eek! That's ticklish!","Hey... that tickles.","Careful, you're making me lose my balance.","H-hey, give me a moment...","I wasn't expecting you to touch there...","My legs are a little ticklish, you know.","Careful... you're making me curious about what you'll do next.","My legs aren't going anywhere, you know.","You're awfully focused down there...","I wonder when you'll get bored..."],
  km:["Ah...!","Mmm...","W-wait...","Hey...","That tickles...","Mmh... you're doing that again...","I-I'm getting embarrassed...","You really caught me off guard...","Please... give me a second."],
- legKiss:["W-wait... my legs too?","That caught me completely off guard...","You're leaving a little mark...","A little warning would've been nice...","You're certainly full of surprises...","I wasn't expecting that..."],
- belly:["Ahaha! Not my stomach!","Hey, that tickles!","Pfft... stop, I'm trying not to laugh!","My stomach isn't a button, you know.","I just had a snack... be gentle."],
+ legKiss:["W-wait... why did you kiss my leg?","My legs...? What made you choose there?","You could have kissed my cheek... so why there?","I-I'm not complaining, just... curious.","Is there a reason you picked my legs?","You really wanted to kiss me there...?","I didn't think my legs were that interesting...","Mngh...","Ngh..."],
+ shoulderKiss:["W-wait... my shoulder?","That tickles a little...","You picked a rather unexpected spot...","Careful, I might get embarrassed again...","A little kiss right there...?","Mmh...","Ngh..."],
+ belly:["Ahaha! Not my stomach!","Hey, that tickles!","Pfft... stop, I'm trying not to laugh!","My stomach isn't a button, you know.","I just had a snack... be gentle.","It's warm... are you doing that on purpose?"],
+ waist:["W-wait! Not there!","That's a no, silly.","W-wait, that's not where you should be poking!"],
  bell:["Jingle... those are my lucky bells.","Careful, they're my favorite.","Oh, you noticed my bells."]};
 let patT=-1e9,closeUntil=0,legT=-1e9,bellyT=-1e9,kissOn=false,kissEyesUntil=0,outfit='maid',yawnP=0,yawnGoal=0,yawnStart=0,yawnHold=0,yawning=false,yawnNext=performance.now()+9000+Math.random()*6000;const busy=()=>!!(held||down);
 let level=0,pats=0,last=0,lastAct=0,fast=0,blink=false,wink=null,winkT,used={};
 let blushUntil=0,surpriseUntil=0,shakeUntil=0,noC=false,blushOn=false;
 const HEART='<svg viewBox="0 0 24 22"><path d="M12 21C5 16 1 11.5 1 6.8 1 3.5 3.5 1 6.7 1 9 1 11 2.500 12 4.600 13 2.500 15 1 17.300 1 20.500 1 23 3.500 23 6.800 23 11.500 19 16 12 21z"/></svg>',
  SPARK='<svg viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>';
-// each kiss adds 3s of full blush (stacks when spammed) and a short surprised face
+
 function flustered(){const now=performance.now();blushUntil=Math.max(now,blushUntil)+3000;surpriseUntil=now+850;kissEyesUntil=now+1300;noC=true}
 const pick=k=>{let a=say[k],i;do{i=Math.random()*a.length|0}while(i===used[k]);used[k]=i;return a[i]};
-// typewriter: typed text in #lt, the not-yet-typed rest stays invisible in #lh so the bubble never changes size or re-wraps
-// Dialogue priority: ONE bubble, ONE typewriter. AI lines (ai=true) win over interaction lines.
-// An interaction line is ignored (speak returns false) while an AI line is typing and for 2s after it finished typing.
+
 let typeT=0,aiTyping=false,aiLockUntil=0,muted=false;
 const dlgLocked=()=>aiTyping||performance.now()<aiLockUntil;
 function speak(txt,ai){if(!ai&&dlgLocked())return false;clearInterval(typeT);voiceStop();const a=$('lt'),b=$('lh');let i=0;aiTyping=!!ai;aiLockUntil=0;a.textContent='';b.textContent=txt;
@@ -247,7 +247,7 @@ function face(){const now=performance.now(),sur=now<surpriseUntil,hot=now<blushU
   for(const[id,v]of[['Mouth_C',open&&!yawning],['Mouth_B',wavy&&!yawning],['Mouth',!open&&!wavy&&!yawning]])$(id).style.opacity=v?1:0;
   $('Blush').style.opacity=hot?1:.2+Math.min(1,level/85)*.45;$('VBlush').style.opacity=hot||level>=99?1:0;
   $('fill').style.width=level+'%';$('pc').textContent=Math.round(level);$('n').textContent=pats}
-// springs: x position, v velocity
+
 const S=()=>({x:0,v:0}),spring=(s,goal,k,damp,dt)=>{s.v=(s.v+(goal-s.x)*k*dt)*Math.pow(damp,dt);s.x+=s.v*dt;return s.x};
 const hx=S(),hy=S(),hair=S(),earL=S(),earR=S(),bellL=S(),bellR=S(),body=S(),pawL=S(),pawR=S(),tailS=S(),hop=S(),eyes={L:{o:1},R:{o:1}};
 function hearts(c,x,y){const f=document.createElement('span');f.className='fx';f.textContent=c;f.style.left=x+'px';f.style.top=y+'px';document.body.append(f);setTimeout(()=>f.remove(),1000)}
@@ -255,18 +255,19 @@ let ac;function chime(){if(muted)return;try{ac=ac||new AudioContext();[1760,2350
 const twitch=side=>{if(side!=='R')earL.v-=.55;if(side!=='L')earR.v+=.55};
 function act(type,cx=innerWidth*.62,cy=innerHeight*.22){
  const now=performance.now();fast=now-last<220&&type==='pat'?fast+1:0;last=now;lastAct=now;noC=false;
+ if(type==='waist')shakeUntil=now+300; 
  if(type==='pat'||type==='rub'||type==='ear'){level=Math.min(100,level+(type==='rub'?3:6));if(type!=='ear')pats++}
- if(type==='pat'||type==='rub'){if(!(now-patT<=1200||(type==='rub'&&down)))closeUntil=now+2000;patT=now} // eyes shut 2s, keep patting -> winks
+ if(type==='pat'||type==='rub'){if(!(now-patT<=1200||(type==='rub'&&down)))closeUntil=now+2000;patT=now} 
  if(type==='legs'||type==='legsr'){level=Math.min(100,level+(type==='legs'?5:2));legT=now}
  if(type==='belly'||type==='bellyr'){level=Math.min(100,level+(type==='belly'?4:2));bellyT=now}
- const k=['ear','bell','paw','tail','legs','belly'].includes(type)?type:fast>3?'fast':level>=90?'max':level>=65?'red':level>=35?'warm':'shy';
- if(type!=='rub'&&type!=='legsr'&&type!=='bellyr')speak(pick(k)); // dialogue only changes when a grab starts, never while it is held
+ const k=['ear','bell','paw','tail','legs','belly','waist'].includes(type)?type:fast>3?'fast':level>=90?'max':level>=65?'red':level>=35?'warm':'shy';
+ if(type!=='rub'&&type!=='legsr'&&type!=='bellyr')speak(pick(k)); 
  hop.v-=.5;if(type==='belly'||type==='legs')sfx(type);
  if(type==='bell'){bellL.v+=2.4;bellR.v-=1.7;chime()}else if(type!=='tail')twitch();else{earL.v-=.9;earR.v+=.9}
  
- if(type!=='paw')hearts({bell:'♪',tail:'!',legs:'!',legsr:'!',belly:'~',bellyr:'~'}[type]||'♥',cx,cy);face()}
+ if(type!=='paw')hearts({bell:'♪',tail:'!',legs:'!',legsr:'!',belly:'~',bellyr:'~',waist:'!'}[type]||'♥',cx,cy);face()}
 
-// pointer
+
 let mouse=null,down=false,pan=false,held=null,dist=0,lx=0,ly=0,grab=0,auto=0,tailPts=[],tailPull=0,tailAt=0,tailAim=[0,0];
 const pts=new Map(),pivot={HandL:[660,1955],HandR:[1635,2040]};
 const angle=(e,id)=>{const[x,y]=loc(e);return Math.atan2(y-pivot[id][1],x-pivot[id][0])*180/Math.PI};
@@ -274,7 +275,10 @@ function hit(X,Y){
  if(X>1390&&X<1550&&Y>1090&&Y<1370)return'bell';
  if(Y>370&&Y<760&&((X>700&&X<960)||(X>1270&&X<1540)))return'ear';
  if(X>660&&X<1620&&Y>380&&Y<900)return'head';
+ if(kissOn&&outfit==='pajamas'&&X>1120&&X<1500&&Y>1325&&Y<1500)return'shoulder'; 
  if(X>960&&X<1390&&Y>1800&&Y<2040)return'belly';
+ 
+ if(X>960&&X<1390&&Y>2100&&Y<2580)return'waist';
   if(Y>1310&&Y<2090&&X>600&&X<1077&&!(X>880&&Y>1520))return'HandL';
  if(Y>1480&&Y<2090&&X>=1077&&X<1680)return'HandR';
  if(Y>2590&&Y<3100&&X>820&&X<1540)return'legs';
@@ -285,6 +289,7 @@ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId
  const [wx,wy]=loc(e),z=hit(wx,wy);lx=e.clientX;ly=e.clientY;dist=0;
  if(kissOn&&inFace(wx,wy)){kissMarkAt(e.clientX,e.clientY);return}
  if(kissOn&&z==='legs'){kissMarkAtLeg(wx,wy,e.clientX,e.clientY);return}
+ if(kissOn&&z==='shoulder'){kissMarkAtBody(wx,wy,e.clientX,e.clientY,'shoulderKiss');return}
  if(!z){pan=true;return}
  stage.style.cursor='grabbing';
  if(z.startsWith('Hand')){held=z;grab=angle(e,z);tailPull=0;act('paw',lx,ly)}
@@ -292,6 +297,7 @@ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId
  else if(z==='tail'){held='tail';wink='R';tailAim=loc(e);act('tail',lx,ly)}
  else if(z==='belly'){held='belly';tailPull=0;act('belly',lx,ly)}
   else if(z==='legs'){held='legs';tailPull=0;act('legs',lx,ly)}
+ else if(z==='waist'){act('waist',lx,ly)}
  else{down=z==='head';act(down?'pat':z,lx,ly)}};
 stage.onpointermove=e=>{mouse=e;
  if(pts.has(e.pointerId)){if(pts.size===2){const gap=()=>{const[a,b]=[...pts.values()];return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]};
@@ -302,7 +308,7 @@ stage.onpointermove=e=>{mouse=e;
   if(held==='legs'){dist+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;if(dist>90){dist=0;act('legsr',lx,ly)}return}
  if(held){let d=angle(e,held)-grab;tailPull=Math.max(-12,Math.min(12,(((d+540)%360)-180)*.7));return}
  if(pan){ox+=e.clientX-lx;oy+=e.clientY-ly;lx=e.clientX;ly=e.clientY;view();return}
- if(!down&&kissOn&&(inFace(...loc(e))||hit(...loc(e))==='legs')){stage.style.cursor=KC;return}
+ if(!down&&kissOn&&(inFace(...loc(e))||hit(...loc(e))==='legs'||hit(...loc(e))==='shoulder')){stage.style.cursor=KC;return}
  const z=hit(...loc(e));
  if(!down){stage.style.cursor=z?'grab':'';return}
  dist+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;if(z==='head'&&dist>110){dist=0;act('rub',lx,ly)}};
@@ -311,9 +317,7 @@ document.addEventListener('mouseleave',()=>mouse=null);
 stage.addEventListener('wheel',e=>{e.preventDefault();zoom(Z*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY)},{passive:false});
 $('bp').onclick=()=>{if(busy())return;auto=performance.now()+700;act('pat')};$('be').onclick=()=>{if(!busy())act('ear')};$('bb').onclick=()=>{if(!busy())act('bell')};
 const sm=x=>x*x*(3-2*x);
-// kiss mode (toggle): while ON, clicking his face leaves a kiss mark right under the cursor.
-// Each mark lives inside the head layer (so it follows every head move) and runs its own 5.9s CSS animation
-// (pop in, ~5s visible, soft fade). No cooldown, no shared timers: marks never reset or remove each other.
+
 const LIPS='<svg viewBox="0 0 40 28"><path fill="#e0566f" d="M2 14C8 6 14 4 20 9c6-5 12-3 18 5-8 2-14 1-18 2-4-1-10 0-18-2z"/><path fill="#cf3f5c" d="M4 15c6 1 12 0 16 1 4-1 10 0 16-1-5 9-27 9-32 0z"/><ellipse cx="14" cy="9" rx="3" ry="1.300" fill="#fff" opacity=".35"/></svg>',
  KC='url("data:image/svg+xml,'+encodeURIComponent(LIPS.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="40" height="28" '))+'") 20 14,pointer',
  inFace=(X,Y)=>((X-1150)/270)**2+((Y-1110)/150)**2<=1;
@@ -324,14 +328,23 @@ function kissFx(cx,cy){const r=rig.getBoundingClientRect();shakeUntil=performanc
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.random()*.5,d=50+Math.random()*50,h=i%3!==2;
     pop('pop',cx,cy,h?HEART:SPARK,{'--w':(h?16+Math.random()*14:12+Math.random()*8)+'px','--c':h?['#ff9fbb','#fbc6d7','#e0566f'][i%3]:'#ffd36e','--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d-20+'px','--r':(Math.random()*60-30)+'deg'})}}
 function kissMarkAt(cx,cy){const now=performance.now(),hf=$('headF'),W=rig.offsetWidth,H=rig.offsetHeight,r=rig.getBoundingClientRect(),tr=getComputedStyle(hf).transform,
-  // undo the head's current move/tilt so the mark is pinned to the spot that was clicked, then rides along with the head
+
   ox=(1190-X0)/BW*W,oy=(1270-Y0)/BH*H,p=new DOMMatrix(tr==='none'?undefined:tr).inverse().transformPoint(new DOMPoint((cx-r.left)/r.width*W-ox,(cy-r.top)/r.height*H-oy)),
   d=document.createElement('div');
  d.className='km';d.innerHTML=LIPS;d.style.left=(ox+p.x)/W*100+'%';d.style.top=(oy+p.y)/hf.offsetHeight*100+'%';
  d.style.setProperty('--r',(Math.random()*40-20)+'deg');d.style.setProperty('--s',1);
  $('kms').append(d);d.addEventListener('animationend',()=>d.remove(),{once:true});setTimeout(()=>d.remove(),8000);
  lastAct=now;flustered();kissFx(cx,cy);sfx('kiss');level=Math.min(100,level+4);speak(pick('km'));hop.v-=.18;twitch();face()}
-// Leg kisses reuse the same lipstick mark, animation, blush, and kiss effects.
+
+function kissMarkAtBody(X,Y,cx,cy,pool){
+ const now=performance.now(),d=document.createElement('div');
+ d.className='km';d.innerHTML=LIPS;
+ d.style.left=(X-X0)/BW*100+'%';d.style.top=(Y-Y0)/BH*100+'%';
+ d.style.setProperty('--r',(Math.random()*40-20)+'deg');d.style.setProperty('--s',1);
+ chara.append(d);d.addEventListener('animationend',()=>d.remove(),{once:true});setTimeout(()=>d.remove(),8000);
+ lastAct=now;flustered();kissFx(cx,cy);sfx('kiss');level=Math.min(100,level+4);speak(pick(pool));hop.v-=.18;twitch();face()
+}
+
 function kissMarkAtLeg(X,Y,cx,cy){
  const now=performance.now(),d=document.createElement('div');
  d.className='km';d.innerHTML=LIPS;
@@ -342,7 +355,6 @@ function kissMarkAtLeg(X,Y,cx,cy){
 }
 $('bm').onclick=()=>{kissOn=!kissOn;if(kissOn)noC=true;face();$('bm').classList.toggle('on',kissOn);$('bm').setAttribute('aria-pressed',kissOn);$('bm').setAttribute('aria-label',kissOn?'Kiss him: ON (click to turn off)':'Kiss him');if(!kissOn)stage.style.cursor=''};
 
-// outfits: tap the shirt button to open the picker; the active one shows "Wearing"
 function setOutfit(o){if(o===outfit)return;outfit=o;document.body.classList.toggle('bed',o==='pajamas');$('Clothes').style.opacity=o==='maid'?1:0;$('ClothesP').style.opacity=o==='pajamas'?1:0;syncOutfit();
   lastAct=performance.now();yawnNext=lastAct+9000+Math.random()*6000;speak(pick(o==='pajamas'?'dressP':'dressM'));hop.v-=.25;twitch();face()}
 function syncOutfit(){document.querySelectorAll('.oc').forEach(c=>{const a=c.dataset.o===outfit;c.classList.toggle('act',a);c.setAttribute('aria-checked',a)})}
@@ -367,12 +379,12 @@ setInterval(()=>{if(level>=90&&!document.hidden)floatHeart()},matchMedia('(point
 setInterval(()=>{if(performance.now()-lastAct>2500&&level>0){level=Math.max(0,level-2);face()}},400);
 
 if(matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){$('Tail').width=960;$('Tail').height=1104;}const tc=$('Tail').getContext('2d'),ti=new Image();if(matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))tc.imageSmoothingQuality='low';ti.src='data:image/png;base64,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';
-// headpat: eyes shut for 2s, then (if the patting goes on) he winks, alternating sides
+
 const patEye=(e,t)=>{if(t<closeUntil)return 0;if(down||t-patT<900){const q=t-closeUntil;if(q%1500<600)return((q/1500|0)%2?'L':'R')===e?0:1}return null};
-const TBX=540,TBY=955; // tail root (canvas/2 units): behind the skirt at hip height
+const TBX=540,TBY=955; 
 const clamp=(v,m=1)=>Math.max(-m,Math.min(m,v));
 let surWas=false,lt=performance.now(),phase=0,look={x:0,y:0};
-// Adaptive rendering: cap mobile devices at 30 FPS, while keeping desktop at its normal cadence.
+
 const mobilePerf=matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let frameInterval=mobilePerf?1000/20:1000/60,nextFrame=0;const QS={slices:mobilePerf?8:48,hs:0};
 let lastRendered=0,rafId=0;
@@ -380,7 +392,7 @@ function scheduleFrame(){if(!document.hidden&&!rafId)rafId=requestAnimationFrame
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rafId)cancelAnimationFrame(rafId);rafId=0;lt=0;}else{lt=performance.now();lastRendered=0;scheduleFrame();}});
 function frame(t){rafId=0;if(document.hidden)return;if(lastRendered&&t<nextFrame-1){scheduleFrame();return}lastRendered=t;nextFrame=Math.max(nextFrame+frameInterval,t);fpsTick(t);const dt=Math.max(0,Math.min(2.5,(t-(lt||t))/16.7));lt=t;
  const k=rig.offsetWidth/900,br=Math.sin(t/620),auton=t<auto?Math.sin(t/95):0;
- // where is the cursor, relative to the face
+
  let gx=0,gy=0;if(mouse){const[x,y]=loc(mouse);gx=clamp((x-1150)/650);gy=clamp((y-1000)/600)}
  look.x+=(gx-look.x)*Math.min(1,.2*dt);look.y+=(gy-look.y)*Math.min(1,.2*dt);
  const tx=down?clamp(gx*1.7):auton?auton*.7:gx*.35,ty=down?.6:gy*.3;
@@ -389,7 +401,7 @@ function frame(t){rafId=0;if(document.hidden)return;if(lastRendered&&t<nextFrame
  const q=Math.max(0,shakeUntil-t)/300;cam.style.translate=q?`${Math.sin(t/17)*7*q}px ${Math.cos(t/23)*5*q}px`:'';
  const sur=t<surpriseUntil;if(blushOn!==(t<blushUntil)||(surWas&&!sur))face();surWas=sur;
  const bg=held==='belly'?1:Math.max(0,1-(t-bellyT)/600);
- // idle yawn (pajamas only): eyes close, mouth opens wide smoothly, then closes again
+
   if(yawnGoal&&(outfit!=='pajamas'||busy()||kissOn||lastAct>yawnStart||level>=90))yawnGoal=0;
   if(!yawnGoal&&!yawnP&&t>=yawnNext){
    if(outfit==='pajamas'&&!busy()&&!kissOn&&level<90&&t-lastAct>3500&&t>surpriseUntil&&t>closeUntil&&t>kissEyesUntil){yawnGoal=1;yawnStart=t;yawnHold=t+2500+5000;speak(pick('yawn'));yawnNext=t+16000+Math.random()*14000}else yawnNext=t+2500}
@@ -403,7 +415,7 @@ function frame(t){rafId=0;if(document.hidden)return;if(lastRendered&&t<nextFrame
  $('Neck').style.transform=`skewX(${-Math.atan(X*.18)*180/Math.PI}deg)`;
  $('headF').style.transform=$('headB').style.transform=move;
  featEl.style.transform=`translate(${look.x*3.5*k}px,${look.y*2.5*k}px)`;
- // hair, ears and bells swing behind the head
+
  const hr=spring(hair,-hx.v*28-lag*.5,.05,.9,dt);
  $('Bangs').style.transform=`translate(${look.x*5*k}px,${look.y*2*k}px) rotate(${clamp(hr,2.2)}deg) skewX(${clamp(-hr*.8,2)}deg)`;
  $('back_hair').style.transform=`rotate(${clamp(hr*.7,1.8)}deg)`;
@@ -416,14 +428,14 @@ function frame(t){rafId=0;if(document.hidden)return;if(lastRendered&&t<nextFrame
  for(const[id,s,sg]of[['HandL',pawL,1],['HandR',pawR,-1]]){
   const g=held===id?tailPull:B*.6+br*sg*.5+(down?sg*.4:0)+(level>=65?Math.sin(t/220+sg)*.4:0)+lg*Math.sin(t/60+sg)*2;
   $(id).style.transform=`rotate(${spring(s,g,.08,.72,dt)}deg)`}
- // eyes: ease the lids down, then swap to the closed drawing
+ 
  for(const e of['L','R']){const E=eyes[e],pe=patEye(e,t),goal=ks?0:sur?1:ye>.08?0:level>=90?0:wink?(wink===e?0:1):(lg>.4||bg>.4)?0:pe!==null?pe:(blink||level>=75?0:1);
   E.o+=(goal-E.o)*Math.min(1,.28*dt);const shut=E.o<.28;
   show('Shut'+e,shut);show('Open'+e,!shut);
   $('Open'+e).style.transform=`scaleY(${Math.min(1,E.o)})`;
   $('Iris'+e).style.transform=`translate(${look.x*7*k*.8}px,${look.y*4*k*.8}px)`;
   const s=e==='L'?-1:1;$('Brow'+e).style.transform=`translateY(${(-level*.05+H*4-(down?2:0)-(sur&&!ks?14:0)-ye*3)*k}px) rotate(${s*Math.min(9,level/10)}deg)`}
- // tail: chain of slices, pulled toward the cursor while held
+
  phase+=dt*(held==='tail'?.11:level>=55?.11:.047);
  let goal=0;if(held==='tail'){const bx=X0+TBX*2,by=Y0+TBY*2,p=tailPts[tailAt]||tailAim;
   goal=clamp(tailS.x+(Math.atan2(tailAim[1]-by,tailAim[0]-bx)-Math.atan2(p[1]-by,p[0]-bx))*1.5,.9)}
@@ -436,33 +448,30 @@ function frame(t){rafId=0;if(document.hidden)return;if(lastRendered&&t<nextFrame
    x+=Math.cos(a)*h;y+=Math.sin(a)*h;tailPts.push([X0+x*2,Y0+y*2])}}
  scheduleFrame()}
 face();scheduleFrame();
-// Initial page loading cover. Reveal the scene once the document and embedded assets are ready.
+
 const loadScreen=$('loadscreen');
 function finishLoading(){if(loadScreen)loadScreen.classList.add('done')}
 if(document.readyState==='complete')setTimeout(finishLoading,450);
 else window.addEventListener('load',()=>setTimeout(finishLoading,450),{once:true});
 
-
-// ===== Interaction sound effects (synthesized; one shared AudioContext; per-kind cooldown so dragging never retriggers) =====
 const sfxAt={},SFX_CD={kiss:160,belly:450,legs:450};
 function sfxTone(c,t,type,f0,f1,at,dur,vol){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t+at);o.frequency.exponentialRampToValueAtTime(f1,t+at+dur);
  g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.01);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);o.connect(g);g.connect(c.destination);o.start(t+at);o.stop(t+at+dur+.02)}
 function sfx(kind){
  if(muted)return;const now=performance.now();if(now-(sfxAt[kind]||0)<SFX_CD[kind])return;sfxAt[kind]=now;
  const c=getAC();if(!c)return;const t=c.currentTime,r=1+(Math.random()-.5)*.06;
- if(kind==='kiss'){sfxTone(c,t,'sine',520*r,1050*r,0,.07,.06);sfxTone(c,t,'sine',1500*r,520*r,.07,.05,.05)} // soft "mwah"
- else if(kind==='belly'){[0,.075,.15].forEach((a,i)=>sfxTone(c,t,'triangle',(i%2?820:1020)*r,(i%2?900:1120)*r,a,.06,.05))} // ticklish "hee-hee"
- else{sfxTone(c,t,'sine',620*r,1560*r,0,.13,.06);sfxTone(c,t,'sine',1560*r,1300*r,.13,.07,.03)} // surprised "eep!"
+ if(kind==='kiss'){sfxTone(c,t,'sine',520*r,1050*r,0,.07,.06);sfxTone(c,t,'sine',1500*r,520*r,.07,.05,.05)}
+ else if(kind==='belly'){[0,.075,.15].forEach((a,i)=>sfxTone(c,t,'triangle',(i%2?820:1020)*r,(i%2?900:1120)*r,a,.06,.05))} 
+ else{sfxTone(c,t,'sine',620*r,1560*r,0,.13,.06);sfxTone(c,t,'sine',1560*r,1300*r,.13,.07,.03)} 
 }
-// coming back to the tab in pajamas -> he yawns (the normal idle-yawn conditions still apply)
+
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=performance.now()}else if(hiddenAt&&performance.now()-hiddenAt>2000&&outfit==='pajamas'){yawnNext=performance.now()+400}});
 
-// ===== Sound: everything is synthesized with WebAudio (no audio files, no libraries). Reuses the existing `ac` context. =====
+
 try{muted=localStorage.getItem('hpc_mute')==='1'}catch(e){}
 function getAC(){try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
 ['pointerup','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!muted)getAC()},{once:true,passive:true}));
-// Character voice: short soft blips on a pentatonic scale, one for every 2nd letter typed (RPG "text blip" style).
-// Tied to the typewriter: it only sounds while letters appear, and voiceStop() cuts it when new dialogue starts.
+
 const VSC=[0,2,4,7,9,12,14],vn=new Set();let vLast=0,vCount=0;
 function voiceStop(){vn.forEach(o=>{try{o.stop()}catch(e){}});vn.clear();vCount=0}
 function voiceTick(ch,i){
@@ -475,7 +484,7 @@ function voiceTick(ch,i){
  f.type='lowpass';f.frequency.value=3200;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.075);
  o.connect(f);f.connect(g);g.connect(c.destination);vn.add(o);o.onended=()=>{vn.delete(o);o.disconnect()};o.start(t);o.stop(t+.09)}
-// Button sounds: soft click / two-note pop for Send. Fired from `click` (never from pointerdown/drag on the character), throttled.
+
 let uLast=0;
 function uiSound(kind){
  if(muted)return;const now=performance.now();if(now-uLast<90)return;uLast=now;
@@ -486,15 +495,15 @@ function uiSound(kind){
  if(kind==='send'){tone('sine',620,880,0,.09,.05);tone('sine',930,1240,.07,.11,.04)}else tone('triangle',1000,720,0,.06,.04)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,.oc');if(!b||b.disabled||b.id==='csend'||b.id==='cmute'||b.id==='ssn')return;uiSound('click')},true);
 
-// ===== AI chat =====
+
 const chat=$('chat'),cin=$('cin'),cmute=$('cmute'),cnote=$('cnote');let chatBusy=false,noteT=0;
 function note(m){clearTimeout(noteT);cnote.textContent=m;cnote.classList.toggle('show',!!m);if(m)noteT=setTimeout(()=>note(''),3500)}
 function syncMute(){cmute.classList.toggle('off',muted);cmute.setAttribute('aria-pressed',muted);cmute.setAttribute('aria-label',muted?'Sound off':'Sound on')}
 cmute.onclick=()=>setSound(muted);
 syncMute();
-chat.addEventListener('submit',e=>{e.preventDefault();sendChat()}); // Enter key and the Send button both land here
+chat.addEventListener('submit',e=>{e.preventDefault();sendChat()}); 
 async function sendChat(){
- if(chatBusy)return; // one request at a time
+ if(chatBusy)return; 
  const msg=cin.value.replace(/\s+/g,' ').trim().slice(0,200);
  if(!msg){note('Type something first...');chat.classList.remove('nudge');void chat.offsetWidth;chat.classList.add('nudge');return}
  chatBusy=true;chat.classList.add('wait');chat.setAttribute('aria-busy','true');note('');cin.value='';getAC();uiSound('send');
@@ -509,19 +518,19 @@ async function sendChat(){
   speak(reply,true);hop.v-=.15;yawnNext=Math.max(yawnNext,performance.now()+12000);
  }catch(e){if(!cin.value)cin.value=msg;note(e&&e.name==='AbortError'?'He took too long... try again.':"Couldn't reach him... try again.")}
  finally{clearTimeout(to);chatBusy=false;chat.classList.remove('wait');chat.removeAttribute('aria-busy')}}
-// keep the chatbar above the on-screen keyboard on phones
+
 if(window.visualViewport){const vv=visualViewport,kb=()=>chat.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
-// ===== Settings: quality / FPS / FPS counter / sound =====
+
 const SKEY='hpc_settings',ST={q:mobilePerf?'low':'high',fps:mobilePerf?30:60,showFps:false};
 try{const o=JSON.parse(localStorage.getItem(SKEY)||'{}');if(['low','med','high'].includes(o.q))ST.q=o.q;if([30,45,60].includes(o.fps))ST.fps=o.fps;ST.showFps=!!o.showFps}catch(e){}
-if(mobilePerf)ST.q='low'; // mobile is always Low
-// Low == the old mobile optimisation set; High == the old desktop look
+if(mobilePerf)ST.q='low';
+
 const QP={low:{tw:960,th:1104,n:8,blur:false,hs:4},med:{tw:1440,th:1656,n:24,blur:true,hs:2},high:{tw:1920,th:2208,n:48,blur:true,hs:0}};
 let fpsOn=false,fpsN=0,fpsT=0;const fpsEl=$('fps'),set=$('set');
 function saveST(){try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}}
 function applyQuality(){const p=QP[ST.q],cv=$('Tail');QS.slices=p.n;QS.hs=mobilePerf?0:p.hs;
- if(cv.width!==p.tw){cv.width=p.tw;cv.height=p.th} // frame() rescales its drawing to the canvas width every frame
+ if(cv.width!==p.tw){cv.width=p.tw;cv.height=p.th} // 
  document.body.classList.toggle('ql',!p.blur)}
 function applyFps(){frameInterval=1000/ST.fps;nextFrame=0}
 function applyShowFps(){fpsOn=ST.showFps;fpsEl.hidden=!fpsOn;fpsN=0;fpsT=performance.now()}
@@ -538,7 +547,7 @@ $('sfp').onclick=()=>{ST.showFps=!ST.showFps;applyShowFps();saveST();paint()};
 $('ssn').onclick=()=>setSound(muted);
 function openSet(v){set.hidden=!v;if(v){paint();$('sx').focus({preventScroll:true})}else $('bset').focus({preventScroll:true})}
 $('bset').onclick=()=>openSet(true);$('sx').onclick=()=>openSet(false);
-set.onclick=e=>{if(e.target===set)openSet(false)}; // click outside closes; the overlay also keeps clicks away from the character
+set.onclick=e=>{if(e.target===set)openSet(false)}; 
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!set.hidden)openSet(false)});
 applyQuality();applyFps();applyShowFps();paint();
 </script></body></html>
