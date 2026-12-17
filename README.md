@@ -1,3 +1,5 @@
+<img width="1920" height="958" alt="Screenshot 2026-12-17 192232" src="https://github.com/user-attachments/assets/764323c4-756d-4f26-a84e-f2a3e48c55a2" />
+
 # Meowva
 
 A little interactive character experience on the web.
