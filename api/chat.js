@@ -138,7 +138,7 @@ module.exports = async (req, res) => {
             }
           ],
 
-          temperature: 0.7,
+          temperature: 0.85,
           max_completion_tokens: 180,
           top_p: 0.9,
           reasoning_effort: "low",
