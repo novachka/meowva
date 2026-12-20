@@ -46,7 +46,6 @@ The project includes interactive features, character customization, and a dialog
 Currently in development. Features and interactions may change as the project evolves.
 
 
-[@novachka](https://github.com/novachka) 
 ---
 
-*Thanks for checking out Meowva!*
+*Thanks for checking out*
