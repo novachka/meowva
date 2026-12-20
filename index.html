@@ -527,6 +527,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,.oc');if(
 
 
 const chat=$('chat'),cin=$('cin'),cmute=$('cmute'),cnote=$('cnote');let chatBusy=false,noteT=0;
+// Persistent conversation memory: keeps the latest 10 messages on this browser.
+const CHAT_MEMORY_KEY='hpc_chat_memory_v1';
+function loadChatMemory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CHAT_MEMORY_KEY)||'[]');
+  return Array.isArray(saved)?saved.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-10):[];
+ }catch(e){return []}
+}
+let chatMemory=loadChatMemory();
+function saveChatMemory(){
+ try{localStorage.setItem(CHAT_MEMORY_KEY,JSON.stringify(chatMemory.slice(-10)))}catch(e){note('Could not save chat memory on this device.')}
+}
 function note(m){clearTimeout(noteT);cnote.textContent=m;cnote.classList.toggle('show',!!m);if(m)noteT=setTimeout(()=>note(''),3500)}
 function syncMute(){cmute.classList.toggle('off',muted);cmute.setAttribute('aria-pressed',muted);cmute.setAttribute('aria-label',muted?'Sound off':'Sound on')}
 cmute.onclick=()=>setSound(muted);
@@ -539,12 +551,14 @@ async function sendChat(){
  chatBusy=true;bump('msg');chat.classList.add('wait');chat.setAttribute('aria-busy','true');note('');cin.value='';getAC();uiSound('send');
  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
  try{
-  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg}),signal:ctl.signal});
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,history:chatMemory}),signal:ctl.signal});
   if(!r.ok)throw new Error('http '+r.status);
   const d=await r.json();
   let reply=d&&typeof d.reply==='string'?d.reply.replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim():'';
   if(!reply)throw new Error('empty reply');
   if(reply.length>300)reply=reply.slice(0,299).trimEnd()+'…';
+  chatMemory.push({role:'user',content:msg},{role:'assistant',content:reply});
+  chatMemory=chatMemory.slice(-10);saveChatMemory();
   speak(reply,true);hbAdd(.05);hop.v-=.15;yawnNext=Math.max(yawnNext,performance.now()+12000);
  }catch(e){if(!cin.value)cin.value=msg;note(e&&e.name==='AbortError'?'He took too long... try again.':"Couldn't reach him... try again.")}
  finally{clearTimeout(to);chatBusy=false;chat.classList.remove('wait');chat.removeAttribute('aria-busy')}}
